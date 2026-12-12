@@ -1,4 +1,4 @@
-![Shielded Labs Logo](https://shieldedlabs.net/wp-content/uploads/2024/11/favicon_72_2.png)
+<img src="https://shieldedlabs.net/wp-content/uploads/2024/11/favicon_72_2.png" alt="Shielded Labs logo" width="72">
 
 # Welcome to Shielded Labs
 
@@ -6,20 +6,18 @@ Shielded Labs is an independent, donation-funded Zcash support organization base
 
 Our mission is to build unstoppable private money that empowers human freedom and self-sovereignty. We focus on projects that advance the sustainability, security, and scalability of the Zcash network.
 
-## Our Initiatives
+## Our Projects
 
-### The Network Sustainability Mechanism
+| Project | What it is | Code |
+| --- | --- | --- |
+| [Network Sustainability Mechanism](https://shieldedlabs.net/nsm/) | Improve the long-term sustainability of the 21 million coin cap. | [nsm](https://github.com/ShieldedLabs/nsm) |
+| [Crosslink](https://shieldedlabs.net/crosslink/) | Upgrade Zcash’s long-term security by combining Proof of Work and Proof of Stake. | [crosslink_monolith](https://github.com/ShieldedLabs/crosslink_monolith), [crosslink_book](https://github.com/ShieldedLabs/crosslink_book) |
+| [Dynamic Fees](https://shieldedlabs.net/fees/) | Develop market-driven, comparable-based transaction fee mechanics. | [fees-monolith](https://github.com/ShieldedLabs/fees-monolith) |
+| [Zero](https://shieldedlabs.net/zero/) | Open-source Zcash infrastructure software for exchanges, mining pools and wallet providers. | [zero-indexer](https://github.com/ShieldedLabs/zero-indexer) |
+| [Epoch](https://shieldedlabs.net/epoch/) | Develop production-ready, formally verified “post-everything” cryptography for Zcash. | [epoch](https://github.com/ShieldedLabs/epoch) |
 
-The Network Sustainability Mechanism (NSM) is composed of three proposed modifications to the ZEC supply economics.
+Each project page has its current status. News and engineering updates are on the [blog](https://shieldedlabs.net/blog/).
 
-1. Users can choose to voluntarily burn ZEC with each transaction. This enables for voluntary deflationary action.
-2. The step-function ZEC issuance is smoothed to a curve. This enableds more predictable miner rewards, and a much more simplified implementation.
-3. Burn 60% of transaction fees from circulation to support network sustainability.
+## Contact
 
-Each change is defined as a Zcash Improvement Proposals (ZIP):
--  ZIP-233: [Burning](https://zips.z.cash/zip-0233)
--  ZIP-234: [Smoothing the Issuance Curve](https://zips.z.cash/zip-0234)
--  ZIP-235: [Burn 60% of Transaction Fees](https://zips.z.cash/zip-0235)
-
-[comment - mark]: # (proposed? approved? scheduled?)
-[comment - mark]: # (We should ACK Eiger here)
+[shieldedlabs.net](https://shieldedlabs.net) · [X](https://x.com/ShieldedLabs) · [LinkedIn](https://www.linkedin.com/company/shieldedlabs) · <contact@shieldedlabs.net>
