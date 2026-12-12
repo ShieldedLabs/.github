@@ -16,7 +16,7 @@ Our mission is to build unstoppable private money that empowers human freedom an
 | [Zero](https://shieldedlabs.net/zero/) | Open-source Zcash infrastructure software for exchanges, mining pools and wallet providers. | [zero-indexer](https://github.com/ShieldedLabs/zero-indexer) |
 | [Epoch](https://shieldedlabs.net/epoch/) | Develop production-ready, formally verified “post-everything” cryptography for Zcash. | [epoch](https://github.com/ShieldedLabs/epoch) |
 
-Each project page has its current status. News and engineering updates are on the [blog](https://shieldedlabs.net/blog/).
+News and engineering updates are on the [blog](https://shieldedlabs.net/blog/).
 
 ## Contact
 
