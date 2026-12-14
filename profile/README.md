@@ -12,7 +12,7 @@ Our mission is to build unstoppable private money that empowers human freedom an
 | --- | --- | --- |
 | [Network Sustainability Mechanism](https://shieldedlabs.net/nsm/) | Improve the long-term sustainability of the 21 million coin cap. | [nsm](https://github.com/ShieldedLabs/nsm) |
 | [Crosslink](https://shieldedlabs.net/crosslink/) | Upgrade Zcash’s long-term security by combining Proof of Work and Proof of Stake. | [crosslink_monolith](https://github.com/ShieldedLabs/crosslink_monolith), [crosslink_book](https://github.com/ShieldedLabs/crosslink_book) |
-| [Dynamic Fees](https://shieldedlabs.net/fees/) | Develop market-driven, comparable-based transaction fee mechanics. | [fees-monolith](https://github.com/ShieldedLabs/fees-monolith) |
+| [Dynamic Fees](https://shieldedlabs.net/fees/) | Develop market-driven, comparable-based transaction fee mechanics. | |
 | [Zero](https://shieldedlabs.net/zero/) | Open-source Zcash infrastructure software for exchanges, mining pools and wallet providers. | [zero-indexer](https://github.com/ShieldedLabs/zero-indexer) |
 | [Epoch](https://shieldedlabs.net/epoch/) | Develop production-ready, formally verified “post-everything” cryptography for Zcash. | [epoch](https://github.com/ShieldedLabs/epoch) |
 
