@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-15",
+  "repos": {
+    "1045932817": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "reece_smith_merchant"
+    },
+    "1084389973": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "tenderlink"
+    },
+    "1085361639": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "visualizer_zcash"
+    },
+    "1096574396": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zingo-common-crosslink"
+    },
+    "1096613579": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "crosslink_monolith"
+    },
+    "1161786918": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "sl-cipherscan"
+    },
+    "1171972961": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "snow"
+    },
+    "1183453460": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "fees-monolith"
+    },
+    "1186459687": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "shielded_transport_pigeon"
+    },
+    "1229018426": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zero-zb"
+    },
+    "1229019258": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zero-zd"
+    },
+    "1235772944": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "sl-orchard"
+    },
+    "1246054221": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "nym"
+    },
+    "1256424832": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "bytehound"
+    },
+    "1270516987": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zebra-dynamic-fees"
+    },
+    "1334209769": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "zero-shim"
+    },
+    "1334210035": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "zero-hub"
+    },
+    "1345152229": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "softer_gui"
+    },
+    "1345231011": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "cargo_cosmo"
+    },
+    "1346230489": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "crosslink_book"
+    },
+    "1448846546": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "nsm"
+    },
+    "1454060087": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "ziggurat-zcash"
+    },
+    "1464182273": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "zero-indexer"
+    },
+    "1484859103": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "blincs-paper"
+    },
+    "1487266129": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "drift"
+    },
+    "1490466106": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "epoch"
+    },
+    "1498331997": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "KEMs"
+    },
+    "852354527": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zcash"
+    },
+    "852356128": {
+      "archived": true,
+      "fork": true,
+      "issues": false,
+      "name": "zebra-crosslink-staging"
+    },
+    "852356268": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "librustzcash"
+    },
+    "852356475": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zcash-test-vectors"
+    },
+    "852357126": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zips"
+    },
+    "852359522": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zsf-simulator"
+    },
+    "852359805": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zsf-fee-estimator"
+    },
+    "885528058": {
+      "archived": false,
+      "fork": true,
+      "issues": true,
+      "name": "zec-issuance-plots"
+    },
+    "886904172": {
+      "archived": true,
+      "fork": true,
+      "issues": true,
+      "name": "zebra-crosslink"
+    },
+    "932501136": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": ".github"
+    },
+    "950750411": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zaino-crosslink"
+    },
+    "950752097": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "librustzcash-crosslink"
+    },
+    "950758699": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "zcash-devtool-crosslink"
+    },
+    "966832534": {
+      "archived": false,
+      "fork": false,
+      "issues": true,
+      "name": "zcash-dev-suite"
+    },
+    "996300885": {
+      "archived": false,
+      "fork": true,
+      "issues": false,
+      "name": "malachite"
+    }
+  },
+  "signals": {}
+}
