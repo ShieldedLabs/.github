@@ -1,6 +1,6 @@
 # Shielded Steward
 
-Shielded Steward checks the public Shielded Labs repositories every Tuesday at 09:00 São Paulo time. It gives maintainers one dated report with up to three new items worth checking. For verified URL corrections, it opens a single pull request for human review.
+Shielded Steward checks the public Shielded Labs repositories every Tuesday at 12:00 UTC. It gives maintainers one dated report with up to three new items worth checking. For verified URL corrections, it opens a single pull request for human review.
 
 [Read the December 8–14 sample](reports/2026-12-15.md) · [View the workflow](../.github/workflows/shielded-steward.yml) · [Read the editorial instructions](agent.md)
 
@@ -8,7 +8,7 @@ Shielded Steward checks the public Shielded Labs repositories every Tuesday at 0
 
 The first snapshot is included here for review. After the first successful workflow run, choose the `shielded-steward-reports` branch and open `shielded-steward/reports/`. Each `YYYY-MM-DD.md` contains the public inventory and follow-up items. The adjacent `state.json` tracks repository IDs, names, status flags and pending or previously reported checks. An unchanged finding stays out of subsequent summaries.
 
-The activity table covers the last complete Tuesday through Monday in São Paulo time. It counts pull requests opened and merged and issues opened and closed. These are separate counts. The inventory reflects the collection date. The linked GitHub searches may change as repositories or issues change.
+The activity table covers seven complete days, from Tuesday at 00:00 UTC through the end of Monday UTC. It counts pull requests opened and merged and issues opened and closed. These are separate counts. The filename uses the scheduled Tuesday's date. The coverage section gives the actual UTC collection date, including for late runs. The linked GitHub searches may change as repositories or issues change.
 
 The archive has its own history. A second run in the same reporting week leaves it unchanged. If a Tuesday run fails, use **Actions → Shielded Steward → Run workflow** on `main` before the next Tuesday. No weekly pull request is needed to publish the report.
 

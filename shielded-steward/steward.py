@@ -10,13 +10,12 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from zoneinfo import ZoneInfo
 
 ORG = "ShieldedLabs"
 API = "https://api.github.com"
 WEB = f"https://github.com/{ORG}"
 ROOT = Path(__file__).resolve().parent
-ZONE = ZoneInfo("America/Sao_Paulo")
+ZONE = timezone.utc
 NAME = re.compile(r"[a-zA-Z0-9._-]{1,100}")
 SITE = re.compile(r"https://(?:(?:www|nsm)\.)?shieldedlabs\.net(?:/[a-zA-Z0-9._/-]*)?(?=[)\"'<>\s]|$)")
 REPO = re.compile(r"https://github\.com/ShieldedLabs/([A-Za-z0-9_.-]+)/?(?=[)\"'<>\s]|$)", re.I)
@@ -162,16 +161,15 @@ def check(repos, today, profile):
 
 
 def cutoff(day):
-    """Most recent Tuesday at midnight in the reporting timezone."""
+    """Date of the latest Tuesday boundary at 00:00 UTC."""
     return day - timedelta(days=(day.weekday() - 1) % 7)
 
 
 def activity(today, repos):
     end = cutoff(today)
     first = end - timedelta(days=7)
-    lower = datetime.combine(first, datetime.min.time(), ZONE).astimezone(timezone.utc)
-    upper = datetime.combine(end, datetime.min.time(), ZONE).astimezone(timezone.utc)
-    span = lower.strftime("%Y-%m-%dT%H:%M:%SZ") + ".." + (upper - timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    last = end - timedelta(days=1)
+    span = f"{first}T00:00:00Z..{last}T23:59:59Z"
     names = {r["name"] for r in repos.values()}
     rows, totals = {}, []
     metrics = [("pr", "created"), ("pr", "merged"), ("issue", "created"), ("issue", "closed")]
@@ -195,8 +193,8 @@ def activity(today, repos):
             if len(data["items"]) < 100 or page == 10:
                 raise Incomplete("Incomplete activity pagination")
         totals.append(f"[{len(seen)}](https://github.com/search?{query}&type={search})")
-    lines = [f"## Public activity · {first} to {end - timedelta(days=1)}", "",
-             "Seven complete days in São Paulo. Each total links to its GitHub search.", "",
+    lines = [f"## Public activity · {first} to {last} (UTC)", "",
+             "Each total links to its GitHub search for the seven complete days.", "",
              "| Repository | PRs opened | PRs merged | Issues opened | Issues closed |",
              "| --- | ---: | ---: | ---: | ---: |"]
     for repo in sorted(rows, key=str.lower):
@@ -231,7 +229,7 @@ def render(today, repos, previous, hits, unknown, stats, weekly):
     rows = sorted(repos.values(), key=lambda r: r["name"].lower())
     active = [r for r in rows if not r["archived"]]
     forks = sum(r["fork"] for r in active)
-    lines = [f"# Shielded Steward · {today}", "",
+    lines = [f"# Shielded Steward · {cutoff(today)}", "",
              f"**{len(rows)} public repositories** · {len(active)-forks} originals · "
              f"{forks} forks · {len(rows)-len(active)} archived", "",
              "## Follow-up", ""]
@@ -245,7 +243,7 @@ def render(today, repos, previous, hits, unknown, stats, weekly):
         if changed:
             lines.append("Name, fork, archive or issue setting changed for " + ", ".join(changed) + ".")
     lines.extend(["", *weekly, "## Coverage", "",
-                  f"Checked the [organization profile]({WEB}/.github/blob/main/profile/README.md), "
+                  f"On {today} UTC, Shielded Steward checked the [organization profile]({WEB}/.github/blob/main/profile/README.md), "
                   f"{docs} root README.md files and open milestones in {boards} repositories.",
                   f"Official site links tested: {urls}. Inconclusive responses: {unavailable}.",
                   "", "<details>", "<summary>Public inventory</summary>", "",
@@ -277,7 +275,7 @@ def main():
     result = check(repos, today, profile)
     report, state = render(today, repos, previous, *result, activity(today, repos))
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / f"{today}.md").write_text(report)
+    (args.output / f"{cutoff(today)}.md").write_text(report)
     (args.output / "state.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
     print(f"{today} · {len(repos)} public repositories · {len(result[1])} inconclusive site checks")
 

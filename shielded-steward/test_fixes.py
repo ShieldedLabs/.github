@@ -3,7 +3,7 @@
 import json
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -65,6 +65,13 @@ class AutoFixTests(unittest.TestCase):
 
 
 class ActivityTests(unittest.TestCase):
+    def test_late_run_keeps_the_tuesday_label_and_actual_utc_date(self):
+        self.assertEqual(s.ZONE, timezone.utc)
+        report, state = s.render(date(2026, 12, 16), {}, {}, {}, set(), (0, 0, 0, 0), [])
+        self.assertEqual(report.splitlines()[0], "# Shielded Steward · 2026-12-15")
+        self.assertIn("2026-12-16 UTC", report)
+        self.assertEqual(state["date"], "2026-12-16")
+
     def test_reporting_week(self):
         tuesday = date(2026, 12, 15)
         self.assertEqual(s.cutoff(tuesday + timedelta(days=6)), tuesday)
@@ -76,7 +83,8 @@ class ActivityTests(unittest.TestCase):
         fetch.return_value = json.dumps(dict(incomplete_results=False, total_count=1, items=[item]))
         lines = s.activity(date(2026, 12, 15), REPOS)
         self.assertIn("2026-12-08 to 2026-12-14", lines[0])
-        self.assertIn("2026-12-08T03%3A00%3A00Z..2026-12-15T02%3A59%3A59Z", lines[-2])
+        self.assertIn("2026-12-08T00%3A00%3A00Z..2026-12-14T23%3A59%3A59Z", lines[-2])
+        self.assertIn("(UTC)", lines[0])
         self.assertIn("| 1 | 1 | 1 | 1 |", lines[-3])
         self.assertEqual(fetch.call_count, 4)
 
