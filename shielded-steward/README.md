@@ -1,6 +1,8 @@
 # Shielded Steward
 
-Shielded Steward checks the public Shielded Labs repositories every Tuesday at 12:00 UTC. It gives maintainers one dated report with up to three new items worth checking. For verified URL corrections, it opens a single pull request for human review.
+Shielded Steward is an autonomous agent that monitors Shielded Labs’ public GitHub repositories weekly, flags outdated information, and proposes fixes for human review.
+
+Every Tuesday at 12:00 UTC, it gives maintainers one dated report with up to three new items worth checking. It groups verified URL corrections into a single pull request.
 
 [Read the December 8–14 sample](reports/2026-12-15.md) · [View the workflow](../.github/workflows/shielded-steward.yml) · [Read the editorial instructions](agent.md)
 
